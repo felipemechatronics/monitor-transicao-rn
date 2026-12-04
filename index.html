@@ -28,7 +28,7 @@ select.dash-select{appearance:auto;background-color:var(--color-panel);color:var
     calc(id,o){calcs[id]=o}, loader(){}, refresh(){}, onData(fn){ons.push(fn)},
     draw(name,fn){ if(typeof fn==='function'||(fn&&fn.update)){draws[name]=typeof fn==='function'?fn:fn.update} else document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>{try{draws[name](el)}catch(e){console.error(e)}}); }
   };
-  window.__txStart=()=>Promise.all(SRC.map(s=>fetch('data/'+s+'.json?v=20261203a').then(r=>{if(!r.ok)throw new Error(s);return r.json()}).then(d=>{DS[s]=d}).catch(()=>{ST[s]='error'}))).then(run);
+  window.__txStart=()=>Promise.all(SRC.map(s=>fetch('data/'+s+'.json?v=20261204a').then(r=>{if(!r.ok)throw new Error(s);return r.json()}).then(d=>{DS[s]=d}).catch(()=>{ST[s]='error'}))).then(run);
   let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(run,150)});
   window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='organograma'){P.vista='org';P.pasta='';P.aba='';run();return}if(h==='relatorio'){P.vista='rel';P.pasta='';P.aba='';run();return}if(h==='orcamento'){P.vista='orc';P.pasta='';P.aba='';run();return}const m=h.match(/^eixo-([1-6])$/);if(m){if(P.aba!==m[1]||P.pasta||P.vista){P.aba=m[1];P.pasta='';P.vista='';run()}return}const v=h==='geral'?'':h;if(h==='geral'&&(P.aba||P.pasta||P.vista)){P.aba='';P.pasta='';P.vista='';run();return}if(v)P.vista='';if(v!==P.pasta){P.pasta=v;run()}});
 })();
@@ -411,7 +411,7 @@ select.dash-select{appearance:auto;background-color:var(--color-panel);color:var
       <span class="tx-eyebrow"><i class="tx-dot"></i>Governo do RN · Transição 2026 · Art. 4º da IN</span>
       <h1>Monitor da Transição RN</h1>
       <p class="tx-muted">Formulários do Relatório Consolidado Setorial lidos das pastas do Google Drive.</p>
-      <div class="tx-chips"><span class="tx-chip">leitura · 03/12/2026</span><span class="tx-chip">50 pastas · 15 abas</span><span class="tx-chip">incisos I–XXVI</span></div>
+      <div class="tx-chips"><span class="tx-chip">leitura · 04/12/2026</span><span class="tx-chip">50 pastas · 15 abas</span><span class="tx-chip">incisos I–XXVI</span></div>
       </div>
     </div>
     <div class="tx-pick">
@@ -590,7 +590,7 @@ select.dash-select{appearance:auto;background-color:var(--color-panel);color:var
 
     <section class="tx-card tx-sec" id="pendentes">
       <span class="tx-eyebrow">Pendências de envio</span><h2>Unidades que ainda não subiram formulário</h2>
-      <p class="tx-muted">Situação na leitura de 03/12/2026. O link abre a pasta da unidade no Google Drive. <span data-draw="npend" data-source="eixos">—</span></p>
+      <p class="tx-muted">Situação na leitura de 04/12/2026. O link abre a pasta da unidade no Google Drive. <span data-draw="npend" data-source="eixos">—</span></p>
       <div class="tx-scroll tx-tbl">
         <table data-source="eixos" data-row-key="id">
           <thead><tr><th data-field="sigla">Unidade</th><th data-field="ug">Nome</th><th data-field="eixo">Eixo</th><th data-field="pasta_drive">Pasta no Drive</th></tr></thead>
@@ -854,7 +854,7 @@ select.dash-select{appearance:auto;background-color:var(--color-panel);color:var
       <li>Obras e bens são localizados pela sede do município informado. Textos que não citam um município do RN ficam fora do mapa. Na seção do município, contratos, convênios, programas, TAC/TAG e pendências entram quando o objeto, as partes ou a descrição citam o nome do município; nomes que também são palavras comuns ou sobrenomes (como Pendências, Passagem, Martins ou Lajes) só contam quando vêm depois de "município de", "prefeitura de" ou expressão parecida, e nomes de rua não contam. Um mesmo registro pode aparecer em mais de um município.</li>
       <li>Valores em branco contam como não informados, não como zero. "Saldo a pagar" usa o saldo informado ou, sem ele, contratado menos pago.</li>
       <li>Os eixos vêm da planilha "UGs por eixo" do acompanhamento dos processos SEI. Unidades listadas em dois eixos (CONTROL, JUCERN e SEPLAN) aparecem nas duas abas, e nos totais de cada eixo; o total geral conta cada pasta uma vez.</li>
-      <li>Os dados são uma cópia de 03/12/2026, com todas as planilhas das pastas e subpastas conferidas. Desde 30/11/2026 mudaram nove unidades: a FJA incluiu contratos (de 39 para 47) e convênios (de 83 para 96) e preencheu o Controle art. 4; a SAPE incluiu contratos e convênios e informou valores pagos de contratos e obras; a SEDEC mandou nova versão (Controle art. 4, programas e convênios; o programa Inova SEDEC/FUNCITERN passou a constar como convênio) e quatro linhas de cabeçalho e de observação que tinham entrado como bens no patrimônio foram retiradas; a SEEC consolidou a aba de pessoal em 2 linhas (18.525 efetivos e 4.287 temporários) e informou o estoque do almoxarifado; o IPERN passou de 3 para 6 pendências e riscos; a CONTROL passou a somar os sistemas informados pela Ouvidoria (de 23 para 28) e os convênios da Transparência (de 5 para 7); a SESAP mandou nova versão (Controle art. 4, programas e atos); GAC e SIN não tiveram mudança de conteúdo. No Controle art. 4, quando duas planilhas da mesma unidade dão a mesma resposta, agora vale a mais completa (com situação, fonte e setor preenchidos). Em 30/11/2026 entrou o formulário da PGE e a DATANORTE enviou versão nova. Também foi corrigida a regra que junta várias planilhas da mesma unidade no Controle art. 4: agora vale de fato a resposta "Sim" de qualquer planilha, depois "Não", e uma cópia do modelo em branco não apaga mais as respostas (isso subiu DEI, EMGERN, IPERN e UERN para 100% e ajustou CONTROL e POTIGÁS). Antes disso, em 27/11, a GVG ampliou o patrimônio (de 266 para 960 itens), a GAC incluiu 5 obras e a PC/RN revisou os programas; antes disso, em 25/11, entrou a SEDEC, a SIN preencheu a Identificação e o Controle art. 4, e GVG, PC/RN, SEMJIDH e SETUR atualizaram abas de detalhe; antes disso, em 23/11, tinham entrado SETHAS e GVG, e em 19/11 IPERN e SAPE. A CAERN informou o patrimônio item a item (266 mil linhas); no painel esses itens foram somados por tipo, município e estado de conservação, sem alterar o valor total (R$ 2,82 bi). Quando uma unidade envia formulários de subunidades diferentes (como a CONTROL, com ASTEC, NMI, OUGE, UIFP, Integridade e Transparência), as linhas de cada aba são somadas; quando são cópias ou versões do mesmo formulário, vale a mais completa. Alterações feitas depois nas planilhas só aparecem quando os arquivos forem lidos de novo.</li>
+      <li>Os dados são uma cópia de 04/12/2026, com todas as planilhas das pastas e subpastas conferidas. Desde 03/12/2026 só a FJA mudou: corrigiu as datas de início e fim de 87 convênios e passou a informar o valor de 8 contratos de instrutores de dança como valor por hora-aula (R$ 40,00), o que reduziu o valor contratado da FJA em R$ 56,1 mil. Em 03/12/2026, desde 30/11/2026, tinham mudado nove unidades: a FJA incluiu contratos (de 39 para 47) e convênios (de 83 para 96) e preencheu o Controle art. 4; a SAPE incluiu contratos e convênios e informou valores pagos de contratos e obras; a SEDEC mandou nova versão (Controle art. 4, programas e convênios; o programa Inova SEDEC/FUNCITERN passou a constar como convênio) e quatro linhas de cabeçalho e de observação que tinham entrado como bens no patrimônio foram retiradas; a SEEC consolidou a aba de pessoal em 2 linhas (18.525 efetivos e 4.287 temporários) e informou o estoque do almoxarifado; o IPERN passou de 3 para 6 pendências e riscos; a CONTROL passou a somar os sistemas informados pela Ouvidoria (de 23 para 28) e os convênios da Transparência (de 5 para 7); a SESAP mandou nova versão (Controle art. 4, programas e atos); GAC e SIN não tiveram mudança de conteúdo. No Controle art. 4, quando duas planilhas da mesma unidade dão a mesma resposta, agora vale a mais completa (com situação, fonte e setor preenchidos). Em 30/11/2026 entrou o formulário da PGE e a DATANORTE enviou versão nova. Também foi corrigida a regra que junta várias planilhas da mesma unidade no Controle art. 4: agora vale de fato a resposta "Sim" de qualquer planilha, depois "Não", e uma cópia do modelo em branco não apaga mais as respostas (isso subiu DEI, EMGERN, IPERN e UERN para 100% e ajustou CONTROL e POTIGÁS). Antes disso, em 27/11, a GVG ampliou o patrimônio (de 266 para 960 itens), a GAC incluiu 5 obras e a PC/RN revisou os programas; antes disso, em 25/11, entrou a SEDEC, a SIN preencheu a Identificação e o Controle art. 4, e GVG, PC/RN, SEMJIDH e SETUR atualizaram abas de detalhe; antes disso, em 23/11, tinham entrado SETHAS e GVG, e em 19/11 IPERN e SAPE. A CAERN informou o patrimônio item a item (266 mil linhas); no painel esses itens foram somados por tipo, município e estado de conservação, sem alterar o valor total (R$ 2,82 bi). Quando uma unidade envia formulários de subunidades diferentes (como a CONTROL, com ASTEC, NMI, OUGE, UIFP, Integridade e Transparência), as linhas de cada aba são somadas; quando são cópias ou versões do mesmo formulário, vale a mais completa. Alterações feitas depois nas planilhas só aparecem quando os arquivos forem lidos de novo.</li>
     </ul>
   </details>
 </div>
@@ -1088,7 +1088,7 @@ dash.calc('c_contr_sit', {
   }
 });
 dash.calc('c_contr_venc', {
-  title: 'Fim de vigência dos contratos', description: 'Contratos não encerrados por faixa da data de fim de vigência, tomando 03/12/2026 (data da leitura) como referência.',
+  title: 'Fim de vigência dos contratos', description: 'Contratos não encerrados por faixa da data de fim de vigência, tomando 04/12/2026 (data da leitura) como referência.',
   inputs: ['contratos'],
   fn: (contratos) => {
     const faixas = ['Já vencido', 'Até 31/12/2026', '1º semestre de 2027', 'Depois de jun/2027', 'Sem data de fim'];
@@ -1540,7 +1540,7 @@ const TXPDF = (() => {
 window.TXPDF = TXPDF;
 // ===== Relatório: monta um documento a partir de recorte + seções + filtros, com prévia e PDF =====
 const TXREL = (() => {
-  const LEIT = '2026-12-03', LEIT_BR = '03/12/2026';
+  const LEIT = '2026-12-04', LEIT_BR = '04/12/2026';
   const SECS = [
     { id: 'ident', t: 'Identificação e recebimento', d: 'Quem preencheu, SEI, titular e o percentual de recebimento.' },
     { id: 'resumo', t: 'Resumo em números', d: 'Totais de contratos, obras, convênios, bens e incisos.' },
